@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Service Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="service-page">
+
+  <div class="left">
+    <img id="serviceImg">
+  </div>
+
+  <div class="right">
+    <h1 id="serviceName"></h1>
+    <h2 id="servicePrice"></h2>
+
+    <h3>Book Your Shoot</h3>
+
+    <form class="form-box" id="bookingForm">
+        
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Phone Number" required>
+
+        <input type="date">
+        <input type="text" placeholder="Location">
+        <input type="number" placeholder="No. of People">
+
+        <input placeholder="Special Requests">
+
+        <select>
+          <option>Choose Package</option>
+          <option>Basic</option>
+          <option>Premium</option>
+        </select>
+
+        <p><u>Reference Image:</u></p>
+        <input type="file">
+
+        <label class="checkbox-container">
+            <input type="checkbox" required> I agree to terms
+        </label>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form> </div>
+
+</div>
+
+<div class="confirm-box" id="confirmBox">
+  <h2>Booking Confirmed 🎉</h2>
+  <button onclick="location.reload()" style="margin-top:10px; background:#333;">Close</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

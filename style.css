@@ -1,0 +1,290 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    color: white;
+    z-index: 2;
+}
+
+/* BANNER */
+.banner {
+    width: 100%;
+    height: 100vh;
+    background-image: url('banner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    animation: zoomBg 10s infinite alternate;
+}
+
+/* BLUR + DARK OVERLAY */
+.banner::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* TEXT CENTER */
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    z-index: 2;
+    text-align: center;
+}
+
+.banner-text h1 {
+    font-size: 60px;
+    letter-spacing: 2px;
+}
+
+.banner-text p {
+    font-size: 20px;
+}
+
+/* ZOOM ANIMATION */
+@keyframes zoomBg {
+    from {
+        background-size: 100%;
+    }
+    to {
+        background-size: 170%;
+    }
+}
+
+/* SERVICES */
+.services {
+    padding: 50px;
+    text-align: center;
+    background: #fff0f5; /* light pink */
+}
+
+.service-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px;
+}
+
+/* SCROLL BAR HIDE */
+.service-container::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    min-width: 260px;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: scale(1.08);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    border-radius: 20px 20px 0 0;
+}
+
+.card h3 {
+    padding: 10px;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;   /* IMPORTANT */
+    left: 0;  /* IMPORTANT */
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 999; /* IMPORTANT */
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    background: #ff69b4;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .banner {
+        height: 70vh;
+    }
+
+    .banner-text h1 {
+        font-size: 35px;
+    }
+
+    .banner-text p {
+        font-size: 16px;
+    }
+}
+.service-page {
+    display: flex;
+    padding: 50px;
+    gap: 40px;
+}
+
+.left img {
+    width: 400px;
+    border-radius: 15px;
+}
+
+.right {
+    flex: 1;
+}
+
+.right h1 {
+    font-size: 40px;
+}
+
+.right h2 {
+    color: hotpink;
+}
+
+.form-box {
+    margin-top: 20px;
+    display: flex;         /* Added */
+    flex-direction: column; /* Added: Elements-ai line by line-a maathum */
+}
+
+.form-box input, 
+.form-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;         /* Padding/Margin fixed for better look */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Important: Padding box-a perusaakaama irukka */
+}
+
+.form-box button {
+    padding: 12px;
+    background: hotpink;
+    color: white;
+    border: none;
+    width: 100%;
+}
+
+/* CONFIRM POPUP */
+.confirm-box {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 40%;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+/* REVIEW BOX */
+.review-box {
+    margin-top: 20px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.review {
+    background: #fff0f5;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.review h4 {
+    margin: 0;
+    color: hotpink;
+}
+
+.review p {
+    margin: 5px 0 0;
+}
+.rating-summary {
+    background: #f496b6;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.review-box {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.review {
+    background: #fff;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    box-shadow: 0 0 5px #eee;
+}
+/* Checkbox alignment fix */
+.checkbox-container {
+    display: flex;
+    align-items: center; /* Vertical-a center panna */
+    gap: 10px;           /* Checkbox-kum text-kum nadula gap */
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+/* Checkbox-ku mattum width 100% vendam nu solrom */
+.checkbox-container input[type="checkbox"] {
+    width: auto;         /* Full width-a disable pannum */
+    margin: 0;
+}
+.confirm-box {
+    display: none; /* Initially hidden */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Screen-oda center-ku varum */
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    text-align: center;
+    z-index: 1000;
+}
